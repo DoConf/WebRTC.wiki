@@ -11,7 +11,7 @@ Typical usage consists of:
 
 ## How to Authenticate to DoConf API Server
 
-Here is a sample program that explains how to log-in to our server.
+Below is a sample program that explains how to log-in to our server.
 
     serverUrl = 'https://webrtc.doconf.com';
     authorize = function() {
