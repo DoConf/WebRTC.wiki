@@ -13,18 +13,16 @@ Typical usage consists of:
 
 Here is a sample program that explains how to log-in to our server.
 
-   serverUrl = 'https://webrtc.doconf.com';
+    serverUrl = 'https://webrtc.doconf.com';
+    authorize = function() {
+      var req = new XMLHttpRequest();
+      var url = serverUrl + 'authorize/';
+      var body = {superserviceID: '<unique_service_code>', superserviceKey: '<your_password>'};
+      req.open('POST', url, true);
+      req.setRequestHeader('Content-Type', 'application/json');
+      req.send(JSON.stringify(body));
+    };
 
-   authorize = function() {
-
-     var req = new XMLHttpRequest();
-     var url = serverUrl + 'authorize/';
-     var body = {superserviceID: '<unique_service_code>', superserviceKey: '<your_password>'};
-
-     req.open('POST', url, true);
-     req.setRequestHeader('Content-Type', 'application/json');
-     req.send(JSON.stringify(body));
-   };
 
 ##DoConf Classes
 Here is the main classes of the DoConf library:
