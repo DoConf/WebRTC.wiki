@@ -1,0 +1,3 @@
+## DoConf.Stream
+
+A Stream can be audio, video, and/or data. DoConf.Stream helps you to mange the stream the way you want, such as identify the stream, placing the stream in selected placeholder etc...
