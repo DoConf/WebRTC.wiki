@@ -17,3 +17,8 @@ Here is the main classes of the DoConf library:
 | `DoConf.Room`       | Represents a Room and provides connection, local stream publication and remote stream subscription      |
 | `DoConf.Events`     |  A generic Event in the library |
 
+## DoConf.Stream
+
+A Stream can be audio, video, and/or data. DoConf.Stream helps you to mange the stream the way you want, such as identify the stream, placing the stream in selected placeholder etc...
+
+
