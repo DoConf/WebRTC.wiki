@@ -13,7 +13,7 @@ Typical usage consists of:
 
 Below is a sample program that explains how to log-in to our server.
 
-    serverUrl = 'https://webrtc.doconf.com';
+    serverUrl = 'https://webrtc.doconf.com/';
     authorize = function() {
       var req = new XMLHttpRequest();
       var url = serverUrl + 'authorize/';
