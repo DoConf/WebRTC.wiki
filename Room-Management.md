@@ -23,9 +23,17 @@ Below script shows how to create a room
 
 Typical Room Initialization is as follows
 
-    var room = DoConf.Room({token:'<token-id>'});
+    var myroom = DoConf.Room({token:'<token-id>'});
 
 It will create a room object by giving a token-id, which you have received from our API service previously, also it can be retrieved from our API Server. However you need to call a connect function to connect to the room.
+
+Here are few helpful methods
+
+* `myroom.localStreams`   : to retrieve the list of local streams which are available in the room.
+* `myroom.remoteStreams   : to retrieve the list of remote streams which are available in the room.
+* `myroom.roomID`         : to know the identifier of the current room object.
+* `myroom.state`          : current state of the room. 0 - disconnected, 1- connecting, 2- connected
+
 
 ####Create Token
 
