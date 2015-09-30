@@ -2,6 +2,7 @@
 
 Below script shows how to create a room
 
+    var roomID;
     var createRoom = function(roomname, callback){
       var req = new XMLHttpRequest();
       var url = serverUrl + 'createRoom/';
@@ -9,6 +10,7 @@ Below script shows how to create a room
 
       req.onreadystatechange = function () {
        if (req.readyState === 4) {
+         roomID = req.responseText;
          callback(req.responseText);
        }
       };
@@ -27,16 +29,22 @@ It will create a room object by giving a token-id, which you have received from 
 
 ####Create Token
 
+A Token is a string that allows you to add a new participant to a determined room.
+
+When you want to add a new participant to a room, you need to create a new token than you will consume in the client-side API. To create a token you need to specify a name and a role for the new participant.
+
 Below Function explains how to create token
 
-    var createToken = function(userName, role,roomname, callback) {
+    var tokenID;
+    var createToken = function(name, role, roomid, callback) {
 
       var req = new XMLHttpRequest();
       var url = serverUrl + 'createToken/';
-      var body = {roomname: roomname, username: userName, role: role};
+      var body = {roomid: roomid, username: userName, role: role};
 
       req.onreadystatechange = function () {
         if (req.readyState === 4) {
+          tokenID = req.responseText;
           callback(req.responseText);
         }
       };
