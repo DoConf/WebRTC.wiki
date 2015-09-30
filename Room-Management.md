@@ -40,7 +40,7 @@ Below Function explains how to create token
 
       var req = new XMLHttpRequest();
       var url = serverUrl + 'createToken/';
-      var body = {roomid: roomid, username: userName, role: role};
+      var body = {roomid: roomid, username: name, role: role};
 
       req.onreadystatechange = function () {
         if (req.readyState === 4) {
@@ -53,3 +53,8 @@ Below Function explains how to create token
       req.setRequestHeader('Content-Type', 'application/json');
       req.send(JSON.stringify(body));
     };
+
+`roomid` : Room ID which you received from API Server while creating Room.
+`username` : Name that identify the participant
+`role` : Indicates the permission of the user, who is in this room.
+
