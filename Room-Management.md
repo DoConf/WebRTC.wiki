@@ -29,17 +29,17 @@ It will create a room object by giving a token-id, which you have received from 
 
 Here are few helpful methods
 
-* `myroom.localStreams`   : to retrieve the list of local streams which are available in the room.
-* `myroom.remoteStreams`   : to retrieve the list of remote streams which are available in the room.
-* `myroom.roomID`         : to know the identifier of the current room object.
-* `myroom.state`          : current state of the room. 0 - disconnected, 1- connecting, 2- connected
+* `myroom.localStreams`   : To retrieve the list of local streams which are available in the room.
+* `myroom.remoteStreams`   : To retrieve the list of remote streams which are available in the room.
+* `myroom.roomID`         : To know the identifier of the current room object.
+* `myroom.state`          : Current state of the room. 0 - disconnected, 1- connecting, 2- connected
 
 
 ####Create Token
 
 A Token is a string that allows you to add a new participant to a determined room.
 
-When you want to add a new participant to a room, you need to create a new token than you will consume in the client-side API. To create a token you need to specify a name and a role for the new participant.
+When you want to add a new participant to a room, you need to create a new token that you will consume in your client side application. To create a token you need to specify a name, a role and room-id for the new participant.
 
 Below Function explains how to create token
 
