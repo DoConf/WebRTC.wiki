@@ -30,7 +30,7 @@ It will create a room object by giving a token-id, which you have received from 
 Here are few helpful methods
 
 * `myroom.localStreams`   : to retrieve the list of local streams which are available in the room.
-* `myroom.remoteStreams   : to retrieve the list of remote streams which are available in the room.
+* `myroom.remoteStreams`   : to retrieve the list of remote streams which are available in the room.
 * `myroom.roomID`         : to know the identifier of the current room object.
 * `myroom.state`          : current state of the room. 0 - disconnected, 1- connecting, 2- connected
 
