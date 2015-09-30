@@ -55,6 +55,8 @@ Below Function explains how to create token
     };
 
 `roomid` : Room ID which you received from API Server while creating Room.
+
 `username` : Name that identify the participant
+
 `role` : Indicates the permission of the user, who is in this room.
 
