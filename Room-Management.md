@@ -23,7 +23,7 @@ Typical Room Initialization is as follows
 
     var room = DoConf.Room({token:'<token-id>'});
 
-It will create the room object by giving the token, which you received from our service, also it can be retrieved from our API Server. However you need to call connect function to connect to the room.
+It will create a room object by giving a token-id, which you have received from our API service previously, also it can be retrieved from our API Server. However you need to call a connect function to connect to the room.
 
 Below Function explains how to create token
 
