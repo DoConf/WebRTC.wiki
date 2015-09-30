@@ -1,4 +1,4 @@
-##Create a room
+####Create a room
 
 Below script shows how to create a room
 
@@ -25,6 +25,8 @@ Typical Room Initialization is as follows
 
 It will create a room object by giving a token-id, which you have received from our API service previously, also it can be retrieved from our API Server. However you need to call a connect function to connect to the room.
 
+####Create Token
+
 Below Function explains how to create token
 
     var createToken = function(userName, role,roomname, callback) {
@@ -43,4 +45,3 @@ Below Function explains how to create token
       req.setRequestHeader('Content-Type', 'application/json');
       req.send(JSON.stringify(body));
     };
-
