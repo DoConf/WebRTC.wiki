@@ -76,10 +76,10 @@ Below Function explains how to create token
 |[connect()](#connect-room)                   | To connect to the room                      |
 |[publish(stream)](#publish-the-local-stream)              | Publish the given stream                    |
 |[subscribe(stream)](#subscribe-to-the-remote-stream)            | Subscribe the selected stream               |
-|unsubscribe(stream)          | Un-Subscribe the given stream               |
-|unpublish(stream)            | It unpublish the local stream               |
-|disconnect()                 | Get disconnect from the room                |
-|getStreamsByAttribute(name, value) |Retrieve the list of streams that have the attribute specified by name |bl
+|[unsubscribe(stream)](#unsubscribe-from-a-remote-stream)          | Un-Subscribe the given stream               |
+|[unpublish(stream)](#unpublish-a-local-stream)            | It unpublish the local stream               |
+|[disconnect()](#disconnect-from-room)                 | Get disconnect from the room                |
+|[getStreamsByAttribute(name, value)](#get-streams-by-attribute) |Retrieve the list of streams that have the attribute specified by name |bl
 
 ####Connect Room
 
