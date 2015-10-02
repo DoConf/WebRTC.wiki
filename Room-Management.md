@@ -75,7 +75,7 @@ Below Function explains how to create token
 |-----------------------------|---------------------------------------------|
 |[connect()](#connect-room)                   | To connect to the room                      |
 |[publish(stream)](#publish-the-local-stream)              | Publish the given stream                    |
-|subscribe(stream)            | Subscribe the selected stream               |
+|[subscribe(stream)](#subscribe-to-the-remote-stream)            | Subscribe the selected stream               |
 |unsubscribe(stream)          | Un-Subscribe the given stream               |
 |unpublish(stream)            | It unpublish the local stream               |
 |disconnect()                 | Get disconnect from the room                |
@@ -138,4 +138,3 @@ Here is the callback to handle errors, if any while subscribing a stream.
         console.log("Stream subscribed!");
       }
     });
-
