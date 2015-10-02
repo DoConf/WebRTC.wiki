@@ -196,6 +196,7 @@ Example following code will return all the streams which are public
 * `stream-added` : whenever new stream added to the room, this event get fired. so you can have a option to subscribe a video from here.
 * `stream-removed` : Get fired when ever a user disconnected or unpublished from a room.
 
+
     var room = Room({token:"..."});
     room.addEventListener("room-connected", function(evt){...});
     room.addEventListener("room-error", function(evt){...});
