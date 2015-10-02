@@ -68,3 +68,16 @@ Below Function explains how to create token
 
 `role` : Indicates the permission of the user, who is in this room.
 
+###List of Room Functions
+
+
+| Functions                   | Description                                 |
+|-----------------------------|---------------------------------------------|
+|connect()                    | To connect to the room                      |
+|publish(stream)              | Publish the given stream                    |
+|subscribe(stream)            | Subscribe the selected stream               |
+|unsubscribe(stream)          | Un-Subscribe the given stream               |
+|unpublish(stream)            | It unpublish the local stream               |
+|disconnect()                 | Get disconnect from the room                |
+|getStreamsByAttribute(name, value) |Retrieve the list of streams that have the attribute specified by name |
+
