@@ -191,14 +191,13 @@ Example: following code will return all the streams which are public
 
 ###List of Room Events
 
-* `room-connected` : Get fired after room is connected by using connect() function
-* `room-error`  : Get fired if any error found in the room, while connecting.
-* `room-disconnected`: Get fired after successful call of room.disconnect() method.
-* `stream-added` : Whenever new stream added to the room, this event get fired. so you can have a option to subscribe a video from here.
-* `stream-removed` : Get fired when ever a user disconnected or unpublished from a room.
+* `room-connected` : Trigger after room is connected by using `connect()` function
+* `room-error`  : Trigger if any error found in a room while connecting.
+* `room-disconnected`: Trigger after successfully calling `room.disconnect()` method.
+* `stream-added` : Whenever a new stream is added to the room, this event get triggers. So you can have an option to subscribe a video from here.
+* `stream-removed` : Trigger whenever a user is disconnected or unpublished from a room.
 
 Code Sample:
-
 
     var room = Room({token:"..."});
      room.addEventListener("room-connected", function(evt){...});
@@ -207,4 +206,3 @@ Code Sample:
      room.addEventListener("stream-added", function(evt){...});
      room.addEventListener("stream-removed", function(evt){...});
     room.connect();
-
