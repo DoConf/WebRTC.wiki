@@ -8,3 +8,22 @@ You need to initialize the stream before you enter into the room. Following code
 
     var stream = DoConf.Stream({audio:true, video:false, data: true, attributes: {name:'myStream'}});
 
+If you want to share your screen using stream, see the following example:-
+
+    var stream = DoConf.Stream({screen: true, data: true, attributes: {name:'myStream'}});
+
+However you must have a HTTPS (Secured Protocol) Connection to use the screen share. You can download the screen share plugin from our repository. 
+
+If you want to specify the video size, you can include the `videoSize` parameter with the following format, which is in the sample.
+
+    var stream = DoConf.Stream({video: true, audio: true, videoSize: [320, 240, 640, 480]});
+
+Variables in Stream Object
+
+* `stream.showing` : Check Weather stream is locally playing or not.
+* `stream.room`    : to know which room is connected.
+* `stream.local`   : check weather given stream is local or remote.
+
+####List of Functions in Stream
+
+
