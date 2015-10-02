@@ -24,7 +24,7 @@ Variables in Stream Object
 * `stream.room`    : to know which room is connected.
 * `stream.local`   : check weather given stream is local or remote.
 
-####List of Functions in Stream
+###List of Functions in Stream
 
 |Function                               | Description                                     |
 |---------------------------------------|-------------------------------------------------|
@@ -40,5 +40,34 @@ Variables in Stream Object
 |[setAttributes()]()                    |Set the new attribute to the local stream, that will be shared across to the room |
 |[getVideoFrame()]()                    |Get Bitmap from the Video                        |
 |[getVideoFrameURL()]()                 |Gets the URL of a Bitmap from the video          |
-|[updateConfiguration(config, callback)]()              |Update the specification of a Stream             |
+|[updateConfiguration(config, callback)]()  |Update the specification of a Stream         |
 
+####Check Stream Status
+
+You can check if the stream has audio, video and data
+
+    stream.hasAudio();
+    stream.hasVideo();
+    stream.hasData();
+
+####Initialize the stream
+
+    stream.init();
+    stream.addEventListener('access-accepted', function(event) {
+      console.log("Access to webcam and microphone granted");
+    });
+    stream.addEventListener('access-denied', function(event) {
+      console.log("Access to webcam and microphone rejected");
+    });
+
+####Close a local stream
+
+    stream.close();
+
+It closes a local stream
+
+If the stream has audio or video, it will close the capture of camera and microphone.
+
+If the stream is published in a room, this method also un-publish it.
+
+if the stream is playing in div, this method also stop it.
