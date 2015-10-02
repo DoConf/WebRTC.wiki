@@ -10,6 +10,10 @@ API Server URL
 
     https://webrtc.doconf.com
 
+Loading DoConf.js File
+
+   https://webrtc.doconf.com/doconf.js
+
 
 For Commercial Licence please email us at contact at doconf.com
 
