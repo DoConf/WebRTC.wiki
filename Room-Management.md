@@ -116,7 +116,7 @@ Following is a exemplary code.
 
 ####Subscribe to the remote stream
 
-The following sample shows how to subscribe video from a room. Note: Before you subscribe the stream, you must connected to the room with valid credentials.
+The following sample shows how to subscribe video from a room. Note: Before you subscribe the stream, you must be connected to the room with valid credentials.
 
     room.addEventListener("stream-subscribed", function(streamEvt) {
       console.log("Stream subscribed");
@@ -130,7 +130,7 @@ However you have a choice to subscribe either video or audio.
     });
     room.subscribe(stream, {audio: true, video: false});
 
-Here is the callback to handle errors, if any while subscribing a stream.
+Here is the callback to handle errors while subscribing a stream.
 
     room.subscribe(stream, {audio: true, video: false}, function(result, error){
       if (result === undefined){
@@ -184,17 +184,17 @@ Using callback while un-publishing a Stream
 
 ####Get Streams by attribute
 
-Example following code will return all the streams which are public
+Example: following code will return all the streams which are public
 
     var streams = room.getStreamsByAttribute('type', 'public');
     //streams is an array that contains the stream objects.
 
 ###List of Room Events
 
-* `room-connected` : get fired after room is connected by using connect() function
-* `room-error`  : get fired if any error found in the room, while connecting.
-* `room-disconnected`: get fired after successful call of room.disconnect() method.
-* `stream-added` : whenever new stream added to the room, this event get fired. so you can have a option to subscribe a video from here.
+* `room-connected` : Get fired after room is connected by using connect() function
+* `room-error`  : Get fired if any error found in the room, while connecting.
+* `room-disconnected`: Get fired after successful call of room.disconnect() method.
+* `stream-added` : Whenever new stream added to the room, this event get fired. so you can have a option to subscribe a video from here.
 * `stream-removed` : Get fired when ever a user disconnected or unpublished from a room.
 
 Code Sample:
