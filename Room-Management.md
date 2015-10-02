@@ -73,8 +73,8 @@ Below Function explains how to create token
 
 | Functions                   | Description                                 |
 |-----------------------------|---------------------------------------------|
-| [connect()](#connect-room)                   | To connect to the room                      |
-|publish(stream)              | Publish the given stream                    |
+|[connect()](#connect-room)                   | To connect to the room                      |
+|[publish(stream)](#publish-the-local-stream)              | Publish the given stream                    |
 |subscribe(stream)            | Subscribe the selected stream               |
 |unsubscribe(stream)          | Un-Subscribe the given stream               |
 |unpublish(stream)            | It unpublish the local stream               |
@@ -112,4 +112,3 @@ However you can use call back to catch possible issues, while publishing the loc
         console.log("Published stream", id);
       }
     }); 
-
