@@ -26,4 +26,16 @@ Variables in Stream Object
 
 ####List of Functions in Stream
 
-
+|Function                               | Description                                     |
+|---------------------------------------|-------------------------------------------------|
+|[hasAudio()]()                         |Returns `true` or `false` if the stream has Audio|
+|[hasVideo()]()                         |Returns `true` or `false` if the stream has Video|
+|[hasData()]()                          |Returns `true` or `false` if the stream has Data |
+|[init()]()                             |Initialize the local stream                      |
+|[close()]()                            |Closes the local stream                          |
+|[play(elementID, options)]()           |Start playing Audio or Video in given HTML       |
+|[stop()]()                             |Remove the video from HTML Element               |
+|[sendData(msg)]                        |It sends data though the stream to the clients that are subscribed |
+|[getAttributes()]()                    |Get the attribute variables stored, when you created the stream |
+|[setAttributes()]()                    |Set the new attribute to the local stream, that will be shared across to the room |
+|[getVideoFrame()]()                    |Get Bitmap from the Video                        |
