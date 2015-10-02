@@ -73,7 +73,7 @@ Below Function explains how to create token
 
 | Functions                   | Description                                 |
 |-----------------------------|---------------------------------------------|
-|connect()                    | To connect to the room                      |
+| [connect()](#connect-room)                   | To connect to the room                      |
 |publish(stream)              | Publish the given stream                    |
 |subscribe(stream)            | Subscribe the selected stream               |
 |unsubscribe(stream)          | Un-Subscribe the given stream               |
@@ -81,3 +81,4 @@ Below Function explains how to create token
 |disconnect()                 | Get disconnect from the room                |
 |getStreamsByAttribute(name, value) |Retrieve the list of streams that have the attribute specified by name |
 
+#### <a id="connect">Connect Room</a>
