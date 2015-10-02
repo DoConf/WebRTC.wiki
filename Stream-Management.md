@@ -71,3 +71,64 @@ If the stream has audio or video, it will close the capture of camera and microp
 If the stream is published in a room, this method also un-publish it.
 
 if the stream is playing in div, this method also stop it.
+
+####Play local stream
+
+    stream.play(elementID);
+    //You can optionally hide the volume slider with the `options` argument
+    stream.play(elementID, {speaker: false});
+
+    //By default video streams are automatically adapted to the div that contains them. But it sometimes implies that the video will be croped. If you don't want to crop the video you can do like this:
+    stream.play(elementID, {crop: false});
+
+####Remove the local stream from HTML
+
+    stream.stop();
+
+
+####Send Data through the stream
+
+The client can send any JSON serializable message through this function, and it will be received through a stream-data event sent from the stream. So all clients should be previously subscribed to this stream.
+
+    stream.sendData({text:'Hello', timestamp:12321312});
+
+
+####Get the attributes object
+
+    var stream = DoConf.Stream({audio:true, video:false, data: true, attributes: {name:'myStream', type:'public'}});
+ 
+    var attributes = stream.getAttributes();
+    if(attributes.type === 'public') {
+       console.log(attributes.name);
+    }
+    stream.addEventListener("stream-attributes-update", function(evt) {
+        var stream = evt.stream;
+        // Handle stream attribute event.
+    });
+
+####Set the attributes object
+
+Updates attributes object in the stream. It can only be used in local streams and the changes will be propagated to the users who are subscribed to such stream. Other users will be notified through a special event called stream-attributes-update.
+
+    var stream = Erizo.Stream({audio:true, video:false, data: true, attributes: {name:'myStream', type:'public'}});
+ 
+    var attributes = stream.setAttributes({name: 'myStreamUpdated', type: 'private'});
+
+####Get a frame from the video
+
+    var bitmap;
+    var canvas = document.createElement('canvas');
+    var context = canvas.getContext('2d');
+     
+    canvas.id = "testCanvas";
+    document.body.appendChild(canvas);
+     
+    setInterval(function() {
+ 
+          bitmap = stream.getVideoFrame();
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+ 
+          context.putImageData(bitmap, 0, 0);
+ 
+    }, 100);
