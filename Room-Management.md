@@ -112,3 +112,30 @@ However you can use call back to catch possible issues, while publishing the loc
         console.log("Published stream", id);
       }
     }); 
+
+####Subscribe to the remote stream
+
+The following sample shows how to subscribe video from a room. Note: Before you subscribe the stream, you must connected to the room with valid credentials.
+
+    room.addEventListener("stream-subscribed", function(streamEvt) {
+      console.log("Stream subscribed");
+    });
+    room.subscribe(stream);
+
+However you have a choice to subscribe either video or audio.
+
+    room.addEventListener("stream-subscribed", function(streamEvt) {
+       console.log("Stream subscribed");
+    });
+    room.subscribe(stream, {audio: true, video: false});
+
+Here is the callback to handle errors, if any while subscribing a stream.
+
+    room.subscribe(stream, {audio: true, video: false}, function(result, error){
+      if (result === undefined){
+        console.log("Error subscribing to stream", error);
+      } else {
+        console.log("Stream subscribed!");
+      }
+    });
+
