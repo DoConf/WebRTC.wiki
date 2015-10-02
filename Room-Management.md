@@ -138,3 +138,69 @@ Here is the callback to handle errors, if any while subscribing a stream.
         console.log("Stream subscribed!");
       }
     });
+
+####Unsubscribe from a remote stream
+
+When you unsubscribe from the room, it will empty your HTML element as well.
+
+    room.unsubscribe(stream);
+
+Using callback to catch the errors
+
+    room.unsubscribe(stream, function(result, error){
+      if (result === undefined){
+        console.log("Error unsubscribing", error);
+      } else {
+        console.log("Stream unsubscribed!");
+      }
+    });
+
+####Unpublish a local stream
+
+    room.unpublish(localStream);
+    room.addEventListener("stream-removed", function(event) {
+       if (localStream.getID() === event.stream.getID()) {
+          console.log("Unpublished!!!");
+       }
+    });
+
+Using callback while un-publishing a Stream
+
+    room.unpublish(localStream, function(result, error){
+       if (result === undefined){
+          console.log("Error unpublishing", error);
+       } else {
+          console.log("Stream unpublished!");
+       }
+    });
+
+####Disconnect from Room
+
+    room.addEventListener("room-disconnected", function(roomEvt) {
+       console.log("Room Disconnected");
+    });
+    room.disconnect();
+
+####Get Streams by attribute
+
+Example following code will return all the streams which are public
+
+    var streams = room.getStreamsByAttribute('type', 'public');
+    //streams is an array that contains the stream objects.
+
+###List of Room Events
+
+* `room-connected` : get fired after room is connected by using connect() function
+* `room-error`  : get fired if any error found in the room, while connecting.
+* `room-disconnected`: get fired after successful call of room.disconnect() method.
+* `stream-added` : whenever new stream added to the room, this event get fired. so you can have a option to subscribe a video from here.
+* `stream-removed` : Get fired when ever a user disconnected or unpublished from a room.
+
+    var room = Room({token:"..."});
+    room.addEventListener("room-connected", function(evt){...});
+    room.addEventListener("room-error", function(evt){...});
+    room.addEventListener("room-disconnected", function(evt){...});
+    room.addEventListener("stream-added", function(evt){...});
+    room.addEventListener("stream-removed", function(evt){...});
+    room.connect();
+
