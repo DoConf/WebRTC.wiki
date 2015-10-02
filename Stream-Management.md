@@ -35,7 +35,10 @@ Variables in Stream Object
 |[close()]()                            |Closes the local stream                          |
 |[play(elementID, options)]()           |Start playing Audio or Video in given HTML       |
 |[stop()]()                             |Remove the video from HTML Element               |
-|[sendData(msg)]                        |It sends data though the stream to the clients that are subscribed |
+|[sendData(msg)]()                      |It sends data though the stream to the clients that are subscribed |
 |[getAttributes()]()                    |Get the attribute variables stored, when you created the stream |
 |[setAttributes()]()                    |Set the new attribute to the local stream, that will be shared across to the room |
 |[getVideoFrame()]()                    |Get Bitmap from the Video                        |
+|[getVideoFrameURL()]()                 |Gets the URL of a Bitmap from the video          |
+|[updateConfiguration(config, callback)]()              |Update the specification of a Stream             |
+
