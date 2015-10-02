@@ -79,6 +79,37 @@ Below Function explains how to create token
 |unsubscribe(stream)          | Un-Subscribe the given stream               |
 |unpublish(stream)            | It unpublish the local stream               |
 |disconnect()                 | Get disconnect from the room                |
-|getStreamsByAttribute(name, value) |Retrieve the list of streams that have the attribute specified by name |
+|getStreamsByAttribute(name, value) |Retrieve the list of streams that have the attribute specified by name |bl
 
-#### <a id="connect">Connect Room</a>
+####Connect Room
+
+    room.connect();
+    room.addEventListener("room-connected", function(event) {
+       console.log("Connected!");
+    });
+
+The room object must be created with a valid token. Once you connected to the room, it will call "room-connected" event.
+
+####Publish the local stream
+
+    room.publish(localStream);
+    room.addEventListener("stream-added", function(event) {
+      if (localStream.getID() === event.stream.getID()) {
+         console.log("Published!!!");
+      }
+    });
+
+Also you can set bandwidth while you publishing the local stream. `maxVideoBW` is a optional parameter where you can set the bandwidth in Kbps.
+
+    room.publish(localStream, {maxVideoBW:300});
+
+However you can use call back to catch possible issues, while publishing the localstream as follows.
+
+    room.publish(localStream, {maxVideoBW:300}, function(id, error){
+      if (id === undefined){
+        console.log("Error publishing stream", error);
+      } else {
+        console.log("Published stream", id);
+      }
+    }); 
+
