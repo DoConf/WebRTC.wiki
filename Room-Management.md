@@ -99,12 +99,13 @@ The room object must be created with a valid token. Once you connected to the ro
       }
     });
 
-Also you can set bandwidth while you publishing the local stream. `maxVideoBW` is a optional parameter where you can set the bandwidth in Kbps.
+Also you can set bandwidth while you are publishing the local stream. `maxVideoBW` is a optional parameter where you can set the bandwidth in Kbps.
 
     room.publish(localStream, {maxVideoBW:300});
 
-However you can use call back to catch possible issues, while publishing the localstream as follows.
-
+However how you can use callback to catch possible issues while publishing the local stream. 
+Following is a exemplary code.
+ 
     room.publish(localStream, {maxVideoBW:300}, function(id, error){
       if (id === undefined){
         console.log("Error publishing stream", error);
