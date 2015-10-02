@@ -116,6 +116,8 @@ Updates attributes object in the stream. It can only be used in local streams an
 
 ####Get a frame from the video
 
+The following example get the image periodically and put it in a canvas.
+
     var bitmap;
     var canvas = document.createElement('canvas');
     var context = canvas.getContext('2d');
@@ -132,3 +134,12 @@ Updates attributes object in the stream. It can only be used in local streams an
           context.putImageData(bitmap, 0, 0);
  
     }, 100);
+
+####Update the spec of a stream
+
+    var config = {maxVideoBW: 300, maxAudioBW: 300};
+ 
+    stream.updateConfiguration(config, function(result) {
+       console.log(result);
+    })
+
