@@ -1,10 +1,10 @@
 ## DoConf.Stream
 
-A Stream can be audio, video, and/or data. `DoConf.Stream` helps you to mange the stream the way you want, such as identify the stream, placing the stream in selected placeholder etc...
+A Stream can be audio, video, and/or data. `DoConf.Stream` helps you to mange the stream the way you want, such as identifying the stream, placing the stream in selected placeholder etc...
 
 ####Initialize Stream
 
-You need to initialize the stream before you enter into the room. Following code explains how to initialize your local stream.
+You need to initiate the stream before you enter into the room. Following code explains how to initialize your local stream.
 
     var stream = DoConf.Stream({audio:true, video:false, data: true, attributes: {name:'myStream'}});
 
@@ -20,9 +20,9 @@ If you want to specify the video size, you can include the `videoSize` parameter
 
 Variables in Stream Object
 
-* `stream.showing` : Check Weather stream is locally playing or not.
-* `stream.room`    : to know which room is connected.
-* `stream.local`   : check weather given stream is local or remote.
+* `stream.showing` : Check whether the stream is locally playing or not.
+* `stream.room`    : To know which room is connected.
+* `stream.local`   : Check whether the given stream is local or remote.
 
 ###List of Functions in Stream
 
@@ -34,12 +34,12 @@ Variables in Stream Object
 |[init()]()                             |Initialize the local stream                      |
 |[close()]()                            |Closes the local stream                          |
 |[play(elementID, options)]()           |Start playing Audio or Video in given HTML       |
-|[stop()]()                             |Remove the video from HTML Element               |
-|[sendData(msg)]()                      |It sends data though the stream to the clients that are subscribed |
-|[getAttributes()]()                    |Get the attribute variables stored, when you created the stream |
-|[setAttributes()]()                    |Set the new attribute to the local stream, that will be shared across to the room |
-|[getVideoFrame()]()                    |Get Bitmap from the Video                        |
-|[getVideoFrameURL()]()                 |Gets the URL of a Bitmap from the video          |
+|[stop()]()                             |Remove the video from HTML element               |
+|[sendData(msg)]()                      |It sends data through the stream to the clients that are subscribed |
+|[getAttributes()]()                    |Get the attribute variables stored, when you have created the stream |
+|[setAttributes()]()                    |Set the new attribute to the local stream that will be shared across to the room |
+|[getVideoFrame()]()                    |Get Bitmap from the video                        |
+|[getVideoFrameURL()]()                 |Get the URL of a Bitmap from the video          |
 |[updateConfiguration(config, callback)]()  |Update the specification of a Stream         |
 
 ####Check Stream Status
@@ -68,9 +68,9 @@ It closes a local stream
 
 If the stream has audio or video, it will close the capture of camera and microphone.
 
-If the stream is published in a room, this method also un-publish it.
+If the stream is published in a room, this method also un-publishes it.
 
-if the stream is playing in div, this method also stop it.
+if the stream is playing in DIV, this method also stops it.
 
 ####Play local stream
 
@@ -88,7 +88,7 @@ if the stream is playing in div, this method also stop it.
 
 ####Send Data through the stream
 
-The client can send any JSON serializable message through this function, and it will be received through a stream-data event sent from the stream. So all clients should be previously subscribed to this stream.
+The client can send any JSON serializable message through this function and it will be received through a stream-data event, sent from the stream. So all clients should be previously subscribed to this stream.
 
     stream.sendData({text:'Hello', timestamp:12321312});
 
@@ -108,7 +108,7 @@ The client can send any JSON serializable message through this function, and it 
 
 ####Set the attributes object
 
-Updates attributes object in the stream. It can only be used in local streams and the changes will be propagated to the users who are subscribed to such stream. Other users will be notified through a special event called stream-attributes-update.
+Updates `attributes` object in the stream. It can only be used in local streams and the changes will be propagated to the users who are subscribed to such stream. Other users will be notified through a special event called `stream-attributes-update`.
 
     var stream = Erizo.Stream({audio:true, video:false, data: true, attributes: {name:'myStream', type:'public'}});
  
@@ -116,7 +116,7 @@ Updates attributes object in the stream. It can only be used in local streams an
 
 ####Get a frame from the video
 
-The following example get the image periodically and put it in a canvas.
+The following example gets the image periodically and put it in a canvas.
 
     var bitmap;
     var canvas = document.createElement('canvas');
